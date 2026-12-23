@@ -1,0 +1,6 @@
+{
+  "name": "HydroTap",
+  "description": "Track daily water intake, set hydration goals, receive smart reminders, and tap an NFC tag to log 800 ml instantly.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
