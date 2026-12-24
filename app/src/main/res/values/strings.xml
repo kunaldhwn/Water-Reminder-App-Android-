@@ -1,3 +1,95 @@
 <resources>
     <string name="app_name">HydroTap</string>
+
+    <!-- Navigation -->
+    <string name="nav_today">Buddy</string>
+    <string name="nav_logs">Logs</string>
+    <string name="nav_arena">Social</string>
+    <string name="nav_companion">Wardrobe</string>
+    <string name="nav_goals">Goals</string>
+    <string name="nav_setup">Setup</string>
+
+    <!-- Auth -->
+    <string name="auth_headline">Stay hydrated with Pip</string>
+    <string name="auth_subtitle">Track daily water intake, customize your bottle size, set smart activity goals, and unlock sketch rewards as you hit your targets.</string>
+    <string name="auth_sign_in_google">Sign in with Google</string>
+    <string name="auth_signing_in">Signing in…</string>
+    <string name="auth_feature_goal">Activity-based smart goals</string>
+    <string name="auth_feature_bottle">Editable bottle &amp; optional NFC</string>
+    <string name="auth_feature_gamify">Sketch otter unlocks</string>
+    <string name="auth_sign_out">Sign out</string>
+
+    <!-- Today Dashboard -->
+    <string name="today_title">Today\'s Hydration</string>
+    <string name="today_goal_hit_badge">Daily Goal Reached</string>
+    <string name="today_edit_bottle">Edit</string>
+    <string name="today_custom_pour">Custom</string>
+    <string name="today_timeline_title">Today\'s Sips</string>
+    <string name="today_empty_title">No water logged yet today</string>
+    <string name="today_empty_hint">Tap your bottle button above or pick a quick glass to wake up Pip!</string>
+    <string name="today_delete_log">Remove entry</string>
+
+    <!-- Bottle Editor -->
+    <string name="bottle_sheet_title">Customize Your Water Bottle</string>
+    <string name="bottle_sheet_subtitle">Got a bigger or smaller bottle? Update the default volume logged when you tap your bottle button or optional NFC tag.</string>
+    <string name="bottle_name_label">Bottle Name</string>
+    <string name="bottle_size_label">Bottle Volume (ml)</string>
+    <string name="bottle_save">Save Bottle</string>
+
+    <!-- Custom Pour Dialog -->
+    <string name="custom_pour_title">Log Custom Amount</string>
+    <string name="custom_pour_hint">Enter milliliters (10–5000 ml)</string>
+    <string name="custom_pour_note_label">Label (optional)</string>
+    <string name="action_log_water">Log Water</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_save">Save</string>
+    <string name="action_retry">Retry</string>
+
+    <!-- Companion & Unlocks -->
+    <string name="companion_title">Pip\'s Riverbank</string>
+    <string name="companion_rename">Rename buddy</string>
+    <string name="companion_rewards_title">Goal-Hit Unlocks</string>
+    <string name="companion_rewards_subtitle">Every time you hit your daily hydration goal, you build your streak and unlock new keepsakes for your sketch buddy.</string>
+    <string name="companion_week_title">Past 7 Days</string>
+    <string name="companion_equipped">Equipped</string>
+    <string name="companion_equip">Equip</string>
+    <string name="companion_celebration_title">Daily Goal Crushed!</string>
+    <string name="companion_celebration_cta">Awesome!</string>
+
+    <!-- Smart Goal Calculator -->
+    <string name="goals_title">Smart Goal Calculator</string>
+    <string name="goals_subtitle">See how much water you should drink based on your body weight, climate, and whether you are not active, less active, or active.</string>
+    <string name="goals_body_data_title">Your Data</string>
+    <string name="goals_weight_label">Body Weight</string>
+    <string name="goals_climate_label">Typical Climate</string>
+    <string name="goals_activity_comparison_title">Daily Target by Activity Level</string>
+    <string name="goals_apply_button">Use %1$d ml Daily Goal</string>
+    <string name="goals_manual_title">Fine-Tune Daily Goal</string>
+
+    <!-- Bottle, Optional NFC & Reminders -->
+    <string name="setup_title">Bottle, NFC &amp; Alerts</string>
+    <string name="nfc_section_title">Optional NFC Tag Logging</string>
+    <string name="nfc_optional_subtitle">Turn this on only if you want to tap an NFC sticker on your bottle to log water automatically. Manual logging always works without NFC.</string>
+    <string name="nfc_enable_label">Enable NFC tap logging</string>
+    <string name="nfc_write_tag">Write HydroTap Tag</string>
+    <string name="nfc_pair_tag">Pair Existing Tag</string>
+    <string name="nfc_stop_scan">Stop Waiting</string>
+    <string name="nfc_simulate_tap">Test NFC Tap (+%1$d ml)</string>
+    <string name="nfc_unavailable_note">This device does not report NFC hardware. Manual bottle logging works normally.</string>
+    <string name="nfc_disabled_note">NFC logging is turned off. Log water anytime using your editable bottle button on the Today tab.</string>
+
+    <string name="reminders_section_title">Hydration Reminders</string>
+    <string name="reminders_enable_label">Daily water reminders</string>
+    <string name="reminders_permission_needed">Notification permission is needed to deliver hydration reminders.</string>
+    <string name="reminders_grant_permission">Allow Notifications</string>
+    <string name="reminders_test_button">Send Test Reminder</string>
+    <string name="reminders_interval_label">Remind me every</string>
+    <string name="reminders_window_label">Active reminder hours</string>
+    <string name="account_section_title">Cloud Sync Account</string>
+
+    <!-- Notifications -->
+    <string name="notif_channel_name">Hydration Reminders</string>
+    <string name="notif_channel_desc">Friendly nudges throughout the day to drink water and keep Pip happy.</string>
+    <string name="notif_title">Time for a refreshing sip!</string>
+    <string name="notif_body">%1$s is waiting by the riverbank — grab your %2$d ml bottle and log a sip in HydroTap.</string>
 </resources>

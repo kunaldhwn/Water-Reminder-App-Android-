@@ -1,0 +1,136 @@
+{
+  "entities": {
+    "HydrationProfile": {
+      "title": "HydrationProfile",
+      "description": "User hydration & habit buddy profile including character customization, smart goal parameters, editable bottle size, optional NFC tag config, reminder schedule, dynamic theme preference, and Health Points.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "displayName": { "type": "string", "description": "User display name (1..80 chars)." },
+        "friendCode": { "type": "string", "description": "6-character uppercase friend code for adding friends." },
+        "characterCreated": { "type": "boolean", "description": "Whether the user completed initial cartoon character creation." },
+        "characterSpecies": { "type": "string", "enum": ["otter", "cat", "axolotl", "bear"], "description": "Cartoon companion species." },
+        "characterColor": { "type": "string", "enum": ["honey", "aqua", "matcha", "berry", "lavender", "cocoa"], "description": "Cartoon companion color palette." },
+        "characterTreat": { "type": "string", "enum": ["cookie", "donut", "strawberry", "starfish"], "description": "Falling reward treat shown when logging water." },
+        "useDynamicColor": { "type": "boolean", "description": "Whether Material 3 Expressive colors adapt to Android home screen wallpaper." },
+        "healthPoints": { "type": "integer", "description": "Total Health Points earned from hydration & daily goals." },
+        "dailyGoalMl": { "type": "integer", "description": "Daily hydration target in milliliters (500..10000)." },
+        "weightKg": { "type": "number", "description": "User body weight in kilograms for smart hydration goal calculation (20..300)." },
+        "useMetricWeight": { "type": "boolean", "description": "Whether weight input displays in kilograms (true) or pounds (false)." },
+        "activityLevel": { "type": "string", "enum": ["not_active", "less_active", "active"], "description": "User daily physical activity tier." },
+        "climateLevel": { "type": "string", "enum": ["cool", "temperate", "warm"], "description": "Ambient climate tier affecting fluid loss." },
+        "bottleSizeMl": { "type": "integer", "description": "User's editable primary water bottle volume in milliliters (100..3000, default 800)." },
+        "bottleLabel": { "type": "string", "description": "Friendly name for the user's water bottle (0..60 chars)." },
+        "nfcEnabled": { "type": "boolean", "description": "Whether optional NFC tag tap logging is enabled." },
+        "pairedNfcTagId": { "type": "string", "description": "Optional paired NFC tag hardware UID hex string (0..128 chars)." },
+        "remindersEnabled": { "type": "boolean", "description": "Whether periodic hydration reminder notifications are active." },
+        "reminderIntervalMinutes": { "type": "integer", "description": "Minutes between reminders (30..360)." },
+        "wakeHour": { "type": "integer", "description": "Start hour (0..23) of active reminder window." },
+        "sleepHour": { "type": "integer", "description": "End hour (0..23) of active reminder window." },
+        "companionName": { "type": "string", "description": "Name of the cartoon habit companion (1..30 chars)." },
+        "totalGoalsHit": { "type": "integer", "description": "Total number of days the user reached their daily hydration goal." },
+        "currentStreak": { "type": "integer", "description": "Consecutive days reaching the daily hydration goal." },
+        "bestStreak": { "type": "integer", "description": "Longest consecutive goal streak achieved." },
+        "lastGoalHitDate": { "type": "string", "description": "ISO date string (YYYY-MM-DD) of the most recent goal completion, or empty string." },
+        "unlockedRewards": { "type": "array", "description": "List of unlocked reward/accessory IDs (max 30)." },
+        "equippedAccessory": { "type": "string", "description": "Currently equipped accessory ID for the cartoon companion (0..40 chars)." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp() on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp() on each write." }
+      },
+      "required": [
+        "userId", "displayName", "friendCode", "characterCreated", "characterSpecies",
+        "characterColor", "characterTreat", "useDynamicColor", "healthPoints",
+        "dailyGoalMl", "weightKg", "useMetricWeight", "activityLevel", "climateLevel",
+        "bottleSizeMl", "bottleLabel", "nfcEnabled", "pairedNfcTagId",
+        "remindersEnabled", "reminderIntervalMinutes", "wakeHour", "sleepHour",
+        "companionName", "totalGoalsHit", "currentStreak", "bestStreak",
+        "lastGoalHitDate", "unlockedRewards", "equippedAccessory", "createdAt", "updatedAt"
+      ]
+    },
+    "WaterIntakeLog": {
+      "title": "WaterIntakeLog",
+      "description": "A single water intake event logged via editable bottle tap, optional NFC tag, quick glass, or custom amount.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "dateKey": { "type": "string", "description": "Local calendar date key in YYYY-MM-DD format." },
+        "amountMl": { "type": "integer", "description": "Water volume consumed in milliliters (10..5000)." },
+        "source": { "type": "string", "enum": ["nfc", "bottle", "quick", "custom"], "description": "How the drink was logged." },
+        "note": { "type": "string", "description": "Short descriptive label (0..80 chars)." },
+        "loggedAtMillis": { "type": "integer", "description": "Client epoch milliseconds for time-of-day display." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["userId", "dateKey", "amountMl", "source", "note", "loggedAtMillis", "createdAt", "updatedAt"]
+    },
+    "BuddyCard": {
+      "title": "BuddyCard",
+      "description": "Public non-PII cartoon character card for comparing Health Points and streaks with friends.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "friendCode": { "type": "string", "description": "6-char uppercase friend lookup code." },
+        "displayName": { "type": "string", "description": "Public display name (1..50 chars)." },
+        "companionName": { "type": "string", "description": "Cartoon companion name (1..30 chars)." },
+        "characterSpecies": { "type": "string", "enum": ["otter", "cat", "axolotl", "bear"] },
+        "characterColor": { "type": "string", "enum": ["honey", "aqua", "matcha", "berry", "lavender", "cocoa"] },
+        "equippedAccessory": { "type": "string", "description": "Equipped accessory ID (0..40 chars)." },
+        "healthPoints": { "type": "integer", "description": "Total Health Points earned (0..10000000)." },
+        "todayProgressPercent": { "type": "integer", "description": "Today's hydration goal completion percentage (0..200)." },
+        "currentStreak": { "type": "integer", "description": "Current daily streak (0..10000)." },
+        "totalGoalsHit": { "type": "integer", "description": "Total goals hit (0..100000)." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": [
+        "userId", "friendCode", "displayName", "companionName", "characterSpecies",
+        "characterColor", "equippedAccessory", "healthPoints", "todayProgressPercent",
+        "currentStreak", "totalGoalsHit", "updatedAt"
+      ]
+    },
+    "FriendCodeMapping": {
+      "title": "FriendCodeMapping",
+      "description": "Direct O(1) lookup mapping a 6-character friend code to a user's UID.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "friendCode": { "type": "string", "description": "6-char uppercase friend code matching document ID." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["userId", "friendCode", "updatedAt"]
+    },
+    "FriendLink": {
+      "title": "FriendLink",
+      "description": "Saved friend connection inside a user's private friends subcollection.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "friendUserId": { "type": "string", "description": "Friend's Firebase Auth UID matching document ID." },
+        "friendCode": { "type": "string", "description": "Friend's 6-char friend code." },
+        "addedAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["userId", "friendUserId", "friendCode", "addedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/HydrationProfile" },
+      "description": "Per-user private hydration profile, character settings, editable bottle, optional NFC, reminders, and Health Points."
+    },
+    "/users/{userId}/intake_logs/{logId}": {
+      "schema": { "$ref": "#/entities/WaterIntakeLog" },
+      "description": "Per-user water intake logs grouped by local dateKey."
+    },
+    "/users/{userId}/friends/{friendUid}": {
+      "schema": { "$ref": "#/entities/FriendLink" },
+      "description": "Per-user saved friends list referencing their BuddyCard UIDs."
+    },
+    "/buddy_cards/{cardUserId}": {
+      "schema": { "$ref": "#/entities/BuddyCard" },
+      "description": "Public non-PII buddy card for comparing cartoon characters and Health Points with friends."
+    },
+    "/friend_codes/{code}": {
+      "schema": { "$ref": "#/entities/FriendCodeMapping" },
+      "description": "Direct lookup table from 6-char friend code to userId."
+    }
+  }
+}
